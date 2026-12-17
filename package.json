@@ -1,0 +1,16 @@
+{
+  "name": "seo-aeo-geo-audit-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Original full-stack SEO, AEO and GEO audit tool: score any page for search engines, answer engines and AI citations, with a fix-it list sorted by impact.",
+  "workspaces": ["client", "server"],
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "build:pages": "npm run build -w client -- --outDir ../docs --emptyOutDir",
+    "start": "npm run start -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}
